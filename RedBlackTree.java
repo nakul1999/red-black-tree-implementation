@@ -40,10 +40,6 @@ public class RedBlackTree<K extends Comparable<K>, V> {
     private static final boolean BLACK = false;
 
 
-    // -----------------------------------------------------------------------
-    // Tree Node class
-    // -----------------------------------------------------------------------
-
     /**
      * Represents a single node in the Red-Black Tree.
      * Each node stores a key-value pair, a colour flag, and pointers to its
@@ -72,9 +68,6 @@ public class RedBlackTree<K extends Comparable<K>, V> {
         }
     }
 
-    // -----------------------------------------------------------------------
-    // Tree fields
-    // -----------------------------------------------------------------------
 
     /**
      * NIL sentinel node — represents all external (null) leaves.
@@ -89,9 +82,6 @@ public class RedBlackTree<K extends Comparable<K>, V> {
     /** Number of key-value pairs currently stored in the tree. */
     private int size;
 
-    // -----------------------------------------------------------------------
-    // Constructor
-    // -----------------------------------------------------------------------
 
     /**
      * Constructs an empty Red-Black Tree.
@@ -106,10 +96,6 @@ public class RedBlackTree<K extends Comparable<K>, V> {
         root        = NIL;
         size        = 0;
     }
-
-    // -----------------------------------------------------------------------
-    // Public API
-    // -----------------------------------------------------------------------
 
     /**
      * Inserts a key-value pair into the tree.
@@ -169,9 +155,7 @@ public class RedBlackTree<K extends Comparable<K>, V> {
 
     /**
      * Searches for a key and returns its associated value.
-     *
      * Time complexity: O(log n)
-     *
      * @param key The key to search for
      * @return The value associated with the key, or null if not found
      */
@@ -193,12 +177,11 @@ public class RedBlackTree<K extends Comparable<K>, V> {
     /**
      * Deletes the node with the given key from the tree.
      * Uses the CLRS RB-DELETE algorithm followed by deleteFixUp() if needed.
-     *
      * Time complexity: O(log n)
-     *
      * @param key The key of the node to delete
      * @return The value that was associated with the key, or null if not found
      */
+
     public V delete(K key) {
         Node z = searchNode(key);
         if (z == NIL) return null;   // key not present
@@ -211,9 +194,9 @@ public class RedBlackTree<K extends Comparable<K>, V> {
 
     /**
      * Returns the minimum key in the tree.
-     *
      * @return The minimum key, or null if the tree is empty
      */
+
     public K minimum() {
         if (root == NIL) return null;
         return treeMinimum(root).key;
@@ -221,9 +204,9 @@ public class RedBlackTree<K extends Comparable<K>, V> {
 
     /**
      * Returns the maximum key in the tree.
-     *
      * @return The maximum key, or null if the tree is empty
      */
+
     public K maximum() {
         if (root == NIL) return null;
         return treeMaximum(root).key;
@@ -231,18 +214,19 @@ public class RedBlackTree<K extends Comparable<K>, V> {
 
     /**
      * Returns the number of key-value pairs currently stored.
-     *
+
      * @return size of the tree
      */
+
     public int size() {
         return size;
     }
 
     /**
      * Returns true if the tree contains no elements.
-     *
      * @return true if empty
      */
+
     public boolean isEmpty() {
         return size == 0;
     }
@@ -250,9 +234,9 @@ public class RedBlackTree<K extends Comparable<K>, V> {
     /**
      * Returns an in-order (sorted) array of all keys.
      * Uses iterative in-order traversal to avoid stack overflow on large trees.
-     *
      * @return Array of keys in ascending order
      */
+
     @SuppressWarnings("unchecked")
     public K[] inorderKeys() {
         K[] result = (K[]) new Comparable[size];
